@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="icon" type="image/webp" href="assets/img/favicon 2.webp">
+    <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
         w[l] = w[l] || []; w[l].push({
@@ -44,6 +44,7 @@
 
     <script src="assets/js/analytics.js" defer></script>
     <script src="assets/js/menu.js" defer></script>
+    <script src="assets/js/recommendations.js" defer></script>
   </head>
   <body>
         <!-- Google Tag Manager (noscript) -->
@@ -332,44 +333,6 @@
        
       </main>
     </div>
-    <script>
-const recomendaciones = document.querySelectorAll('.reviews__review2');
-let indiceActual = 0;
-
-
-function mostrarRecomendacion() {
-  // Ocultar todas las recomendaciones
-  recomendaciones.forEach(recomendacion => {
-    recomendacion.style.opacity = 0;
-    recomendacion.style.visibility = 'hidden';
-    recomendacion.style.transform = 'scale(0.9)'; // Escalar a 80% antes de mostrar
-  });
-
-
-  // Mostrar la recomendación actual (con un pequeño retraso)
-  setTimeout(() => {
-    recomendaciones[indiceActual].style.opacity = 1;
-    recomendaciones[indiceActual].style.visibility = 'visible';
-    recomendaciones[indiceActual].style.transform = 'scale(1)';
-  }, 100);
-
-
-  // Actualizar el índice para la siguiente recomendación
-  indiceActual = (indiceActual + 1) % recomendaciones.length;
-}
-
-
-// Mostrar la primera recomendación al cargar la página
-mostrarRecomendacion();
-
-
-// Mostrar una recomendación cada 3 segundos
-setInterval(mostrarRecomendacion, 4000);
-</script>
-
-
-
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js" integrity="sha512-+2pW8xXU/rNr7VS+H62aqapfRpqFwnSQh9ap6THjsm41AxgA0MhFRtfrABS+Lx2KHJn82UOrnBKhjZOXpom2LQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
   function getRandomSpeed(min, max) {

@@ -2660,6 +2660,149 @@
       box-shadow: var(--shadow-surface-hover);
     }
 
+/* Recomendaciones del index: marquee horizontal lento y discreto. */
+.reviews__container2 {
+  /* Valores ajustables: velocidad (px/s), líneas, escala, opacidad y duración. */
+  --marquee-speed: 36;
+  --recommendation-lines: 6;
+  --recommendation-scale: 1.04;
+  --recommendation-neighbor-opacity: 0.66;
+  --recommendation-transition: 420ms;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 2.5rem 0;
+  overflow: visible;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+
+.reviews__marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* Espacio para que la foto y la sombra puedan sobresalir sin recortarse. */
+  padding: 5rem 0 4rem;
+}
+
+.reviews__marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 2rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.reviews__container2 .reviews__review2 {
+  position: relative;
+  flex: 0 0 clamp(34rem, 32vw, 39rem);
+  width: clamp(34rem, 32vw, 39rem);
+  height: 35rem;
+  min-height: 35rem;
+  margin: 0;
+  overflow: visible;
+  isolation: isolate;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: transform var(--recommendation-transition) cubic-bezier(.22, 1, .36, 1), opacity var(--recommendation-transition) ease, box-shadow var(--recommendation-transition) ease;
+}
+
+.reviews__container2 .reviews__review2 .review__description {
+  max-height: 12.5rem;
+  overflow: hidden;
+}
+
+.reviews__container2 .reviews__review2 .review__image-container {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+.reviews__container2 .reviews__review2 .review__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--recommendation-lines);
+  overflow: hidden;
+}
+
+.reviews__container2 .reviews__review2.is-active {
+  z-index: 4;
+  transform: translateY(-0.5rem) scale(var(--recommendation-scale));
+  box-shadow: 0 1.5rem 3.5rem rgba(23, 37, 54, .22);
+}
+
+.reviews__container2 .reviews__review2.is-active .review__description {
+  max-height: 20rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.reviews__container2 .reviews__review2.is-active .review__text {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.reviews__container2.has-hover .reviews__review2:not(.is-active) {
+  opacity: var(--recommendation-neighbor-opacity);
+}
+
+.recommendations-marquee__control {
+  position: absolute;
+  right: 1.2rem;
+  bottom: .4rem;
+  z-index: 8;
+  min-width: 3.6rem;
+  min-height: 3.6rem;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  color: var(--color-principal);
+  background: rgba(64, 93, 120, .72);
+  cursor: pointer;
+  transition: background var(--recommendation-transition) ease, transform var(--recommendation-transition) ease;
+}
+
+.recommendations-marquee__control:hover,
+.recommendations-marquee__control:focus-visible {
+  background: var(--color-secundary);
+  transform: scale(1.05);
+}
+
+.reviews__container2:focus-within .reviews__marquee-track,
+.reviews__container2.is-paused .reviews__marquee-track {
+  will-change: auto;
+}
+
+@media (hover: none) {
+  .reviews__container2 .reviews__review2 { cursor: pointer; }
+}
+
+@media (max-width: 600px) {
+  .reviews__container2 {
+    padding: 5rem 0 4rem;
+  }
+  .reviews__container2 .reviews__review2 {
+    flex-basis: min(82vw, 34rem);
+    width: min(82vw, 34rem);
+    height: 34rem;
+    min-height: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews__container2 {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+    scroll-behavior: auto;
+    scroll-snap-type: x proximity;
+  }
+  .reviews__marquee-viewport { overflow-x: auto; }
+  .reviews__marquee-track { width: max-content; transform: none !important; }
+  .reviews__container2 .reviews__review2 { scroll-snap-align: start; transition: none; }
+  .reviews__container2 .reviews__review2.is-active { transform: none; }
+}
+
 
     
         /* .layout__kpi {
