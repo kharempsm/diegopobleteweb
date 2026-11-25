@@ -9,56 +9,56 @@
 const recommendationPhotoData = [
   {
     name: "Kharem Suarez",
-    photoUrl: "https://media.licdn.com/dms/image/v2/D5603AQGDse7lqRSS5Q/profile-displayphoto-scale_100_100/B56aBI.ZyDKkAc-/0/1787930713960?e=1793836800&v=beta&t=idUylmo2_bqOB1wnaf-xL3EALMBKm425z5ZS_RikiOU",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/kharem-suarez.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Diego Salas Toledo",
-    photoUrl: "https://media.licdn.com/dms/image/v2/C4D03AQHeLvQsmeQdOQ/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1517484861965?e=1793836800&v=beta&t=I0yQT-dLyFTYPUE_fguT43i7PkOs-xet-dIg9OXbkl0",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/diego-salas-toledo.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Helmut Houzvic",
-    photoUrl: "https://media.licdn.com/dms/image/v2/C4E03AQHAW2HqYVApxQ/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1539265053694?e=1793836800&v=beta&t=_szhGniL4VtHQfvfZe_qBr36uVpvZAe1UM2iC2gdW5k",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/helmut-houzvic.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Geraldine Marie Valor Guerra",
     aliases: ["Geraldine Valor"],
-    photoUrl: "https://media.licdn.com/dms/image/v2/D4D03AQEtNFb109zKew/profile-displayphoto-scale_100_100/B4DaCMb35zKoAY-/0/1789062512871?e=1793836800&v=beta&t=aKkDF9iV9f-XtY-kKDMQXdEnF33nY5O9aKCmp1XgVO8",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/geraldine-valor.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Leonardo D'Amico Najum",
     aliases: ["Leonardo D'amico"],
-    photoUrl: "https://media.licdn.com/dms/image/v2/D4D03AQHdMmpG0Oy22Q/profile-displayphoto-scale_100_100/B4DZ4omW_SHgAY-/0/1778797607253?e=1793836800&v=beta&t=xIqNfTK-PhJL6f5fbsX05IA6ierxSNO8X_6zODbTNI0",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/leonardo-damico.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Luis Morales",
-    photoUrl: "https://media.licdn.com/dms/image/v2/D4E03AQH_kJY-VWP5Rg/profile-displayphoto-scale_100_100/B4EZoesO_XKcAc-/0/1761451506805?e=1793836800&v=beta&t=uubPB3izlIh5iltfeOR_67rDHAZ-ftSTNM9cP6AaX2E",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/luis-morales.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Oscar Murphy Verdejo",
-    photoUrl: "https://media.licdn.com/dms/image/v2/D4E03AQEMRr76npUgPg/profile-displayphoto-scale_100_100/B4EZq6oTW1KYAk-/0/1764067719432?e=1793836800&v=beta&t=7s-YOBR48IUrtIy7ti8EdVwfluyZ-VurCx3lH7ZccSQ",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/oscar-murphy.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Vanessa Arevalo Bazaes",
-    photoUrl: "https://media.licdn.com/dms/image/v2/D4D03AQEtckSja1jd3Q/profile-displayphoto-scale_100_100/B4DZ9OHfZTK0Ac-/0/1783722017323?e=1793836800&v=beta&t=gA_ZxDk3rRzeN9i1AGZAzJnH-6vaXDIuBGhNADYml9w",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/vanessa-arevalo.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Juan Pablo Muñoz León",
-    photoUrl: "https://media.licdn.com/dms/image/v2/D4E03AQFu1r_B32wimQ/profile-displayphoto-scale_100_100/B4EZplqlgAIwAc-/0/1762642255559?e=1793836800&v=beta&t=PVWqC3X9nWEFJaF9ipez7vbUcvE7MO5FxC0Efnu0R0Q",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/juan-pablo-munoz.jpg",
+    photoUpdated: "2026-11-25"
   },
   {
     name: "Nicolas Bernazar Diaz",
     aliases: ["Nicolás Bernazar Díaz"],
-    photoUrl: "https://media.licdn.com/dms/image/v2/D4E03AQE__UCmgnidUQ/profile-displayphoto-scale_100_100/B4EZpCCb38GYAc-/0/1762044530117?e=1793836800&v=beta&t=YovSC4BgVXaqiCD05nio7fnLZdFRirIRAN8_r9LrPBo",
-    photoUpdated: "2026-10-18"
+    photoUrl: "assets/img/recomendaciones/nicolas-bernazar.jpg",
+    photoUpdated: "2026-11-25"
   }
 ];
 
