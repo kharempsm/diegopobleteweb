@@ -266,7 +266,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
 
 // Reveal animations are scoped so they cannot collide with page-level scripts.
-// index.html has its own `observer` variable; keeping this state local prevents
+// home.html has its own `observer` variable; keeping this state local prevents
 // a global `const` redeclaration from stopping the mobile menu initialization.
 (() => {
   const menuRevealObserver = new IntersectionObserver((entries) => {
