@@ -574,7 +574,9 @@
     display: flex;
     gap: 2rem;
     overflow-x: auto;
-    padding: 0.6rem 0.8rem 1.8rem 0.2rem;
+    /* The extra space prevents the scaled and rotated poster from being clipped by the horizontal scroller. */
+    padding: 1.6rem 1.4rem 2.4rem;
+    scroll-padding-inline: 1.4rem;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
     scrollbar-color: rgba(87, 124, 151, 0.38) transparent;
@@ -600,6 +602,11 @@
   .collection-lane__track .collection-card {
     flex: 0 0 18rem;
     scroll-snap-align: start;
+  }
+  .collection-lane__track .collection-card:hover,
+  .collection-lane__track .collection-card:focus-within {
+    position: relative;
+    z-index: 1;
   }
   .collection-card {
     min-width: 0;
