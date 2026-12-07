@@ -158,10 +158,10 @@
 
           <!-- DESCARGAS DE CURRÍCULUM -->
           <div class="user-info__buttons" role="group" aria-label="Download resume">
-            <a href="CV%20Diego%20Poblete%202026%20ES.docx.pdf" class="user-info__btn user-info__btn--cv" download="CV-Diego-Poblete-ES-2026.pdf" aria-label="Download CV in Spanish, PDF">
+            <a href="CV-Diego-Poblete-ES.pdf" class="user-info__btn user-info__btn--cv" download="CV-Diego-Poblete-ES.pdf" aria-label="Download CV in Spanish, PDF">
               <i class="fa-solid fa-download" aria-hidden="true"></i><span>CV in Spanish</span>
             </a>
-            <a href="CV%20Diego%20Poblete%202025%20EN.docx.pdf" class="user-info__btn user-info__btn--cv" download="CV-Diego-Poblete-EN-2025.pdf" aria-label="Download CV in English, PDF">
+            <a href="CV-Diego-Poblete-EN.pdf" class="user-info__btn user-info__btn--cv" download="CV-Diego-Poblete-EN.pdf" aria-label="Download CV in English, PDF">
               <i class="fa-solid fa-download" aria-hidden="true"></i><span>CV in English</span>
             </a>
           </div>
@@ -200,7 +200,7 @@
       <main class="layout__content">
         <section class="content__page">
           <h1 class="page__name">Hello, my name is <span class="title__color">Diego Poblete.</span></h1>
-          <h2 class="page__job">I'm <span class="title__color2"></span></h2>
+          <h2 class="page__job">I'm <span class="title__color2">a MarTech &amp; Automation Lead</span></h2>
           <br>
           <h2 class="page__job2 hidden">Email: dpobletem@uchile.cl</h2>
           <h2 class="page__job2 hidden">Phone: +56956546097</h2>
@@ -335,17 +335,27 @@
     </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js" integrity="sha512-+2pW8xXU/rNr7VS+H62aqapfRpqFwnSQh9ap6THjsm41AxgA0MhFRtfrABS+Lx2KHJn82UOrnBKhjZOXpom2LQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-  function getRandomSpeed(min, max) {
-    return Math.floor(Math.random() * (max - min + 3)) + min;
-  }
+  (() => {
+    const role = document.querySelector(".page__job .title__color2");
+    if (typeof Typed !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-
-  var typed = new Typed(".title__color2", {
-    strings: ["Master Digital Marketing","Web Analytics Expert","Data Analysis","Data Driven Growth","Google Marketing Platform Cert","Coding CRO ","Martech Specialist","Enthusiastic Front-End Developer"],
-    typeSpeed: getRandomSpeed(10, 60),
-    backSpeed: getRandomSpeed(10, 15),
-    loop: true
-  });
+    new Typed(role, {
+      strings: [
+        role.textContent,
+        "a Digital Transformation Lead",
+        "a Measurement & Attribution Lead",
+        "leading Growth & Experimentation",
+        "connecting CRM, APIs & Paid Media",
+        "building Web & App Measurement",
+        "turning Analytics into Growth Decisions"
+      ],
+      typeSpeed: 36,
+      backSpeed: 23,
+      backDelay: 1750,
+      contentType: "null",
+      loop: true
+    });
+  })();
 </script>
 
 <script>
