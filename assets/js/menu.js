@@ -78,6 +78,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
           <button class="language-switcher__choice" type="button" data-language="es" aria-pressed="false">ES</button>
         </div>
       </div>
+      <p class="language-switcher__status notranslate" translate="no" role="status"></p>
       <div id="google_translate_element" aria-hidden="true"></div>`;
     const profilePanel = aside?.querySelector(".aside__user-info");
     const footer = profilePanel?.querySelector(".user-info__footer");
@@ -90,30 +91,74 @@ document.addEventListener("DOMContentLoaded", (event) => {
       });
     };
 
-    const applyLanguage = (language, attempt = 0) => {
-      const translateSelect = document.querySelector("#google_translate_element .goog-te-combo");
+    const status = languageSwitcher.querySelector(".language-switcher__status");
+    const widget = languageSwitcher.querySelector("#google_translate_element");
+    let script;
+    let timeout;
+    let requested = false;
+    const showingSpanish = () => document.documentElement.classList.contains("translated-ltr") ||
+      document.body.classList.contains("translated-ltr");
+    const savedSpanish = () => /(?:^|;\s*)googtrans=\/en\/es(?:;|$)/.test(document.cookie);
 
-      // Google crea el selector de forma asíncrona. Esperamos brevemente si aún no existe.
-      if (!translateSelect) {
-        if (attempt < 24) window.setTimeout(() => applyLanguage(language, attempt + 1), 250);
-        return;
-      }
+    function finishSpanish() {
+      if (!requested || !showingSpanish()) return;
+      window.clearTimeout(timeout);
+      status.textContent = "";
+      syncLanguageControls("es");
+      document.documentElement.lang = "es";
+    }
 
-      translateSelect.value = language;
-      if (typeof translateSelect.onchange === "function") {
-        translateSelect.onchange();
-      } else {
-        translateSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    function applySpanish(retry = false) {
+      if (!requested || showingSpanish()) return;
+      const select = widget.querySelector(".goog-te-combo");
+      if (select?.querySelector('option[value="es"]') && (retry || select.value !== "es")) {
+        select.value = "es";
+        select.dispatchEvent(new Event("change", { bubbles: true }));
       }
-      syncLanguageControls(language);
-    };
+    }
+
+    function reportUnavailable() {
+      if (!requested || showingSpanish()) return;
+      status.textContent = "No se pudo traducir la página. Intenta nuevamente.";
+      syncLanguageControls("en");
+    }
+
+    function requestSpanish() {
+      requested = true;
+      document.cookie = "googtrans=/en/es; path=/; SameSite=Lax";
+      status.textContent = "Traduciendo…";
+      window.clearTimeout(timeout);
+      timeout = window.setTimeout(reportUnavailable, 10000);
+      if (!script) {
+        script = document.createElement("script");
+        script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+        script.async = true;
+        script.addEventListener("error", () => {
+          script.remove();
+          script = null;
+          window.clearTimeout(timeout);
+          reportUnavailable();
+        });
+        document.head.appendChild(script);
+      }
+      applySpanish(true);
+      finishSpanish();
+    }
 
     languageSwitcher.addEventListener("click", (event) => {
       const choice = event.target.closest(".language-switcher__choice");
       if (!choice) return;
 
-      const language = choice.dataset.language;
-      applyLanguage(language);
+      if (choice.dataset.language === "es") {
+        requestSpanish();
+        return;
+      }
+
+      const needsReset = requested || savedSpanish() || showingSpanish();
+      requested = false;
+      document.cookie = "googtrans=; Max-Age=0; path=/; SameSite=Lax";
+      document.cookie = `googtrans=; Max-Age=0; path=/; domain=${location.hostname}; SameSite=Lax`;
+      if (needsReset) location.reload();
     });
 
     if (footer) {
@@ -126,19 +171,17 @@ document.addEventListener("DOMContentLoaded", (event) => {
       if (!window.google?.translate?.TranslateElement) return;
       new window.google.translate.TranslateElement({
         pageLanguage: "en",
-        includedLanguages: "en,es",
-        autoDisplay: false,
-        layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
+        includedLanguages: "es",
+        autoDisplay: false
       }, "google_translate_element");
-
-      const storedLanguage = document.cookie.match(/(?:^|; )googtrans=\/[^/]+\/([^;]+)/)?.[1];
-      syncLanguageControls(storedLanguage === "es" ? "es" : "en");
+      applySpanish();
     };
 
-    const translateScript = document.createElement("script");
-    translateScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    translateScript.async = true;
-    document.head.appendChild(translateScript);
+    new MutationObserver(() => applySpanish()).observe(widget, { childList: true, subtree: true });
+    const translationObserver = new MutationObserver(finishSpanish);
+    translationObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    translationObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    if (savedSpanish()) requestSpanish();
   }
 
   const kpiCards = document.querySelectorAll(".layout__kpi");

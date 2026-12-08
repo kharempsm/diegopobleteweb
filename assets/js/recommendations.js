@@ -190,7 +190,7 @@ const recommendationPhotoData = [
     let resumeTimer;
 
     const measure = () => {
-      loopDistance = track.scrollWidth / 2;
+      loopDistance = track.children[cards.length].offsetLeft - cards[0].offsetLeft;
       if (loopDistance > 0) position = ((position % loopDistance) + loopDistance) % loopDistance;
     };
     const setActive = (card) => {

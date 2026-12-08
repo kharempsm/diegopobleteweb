@@ -200,7 +200,8 @@
       <main class="layout__content">
         <section class="content__page">
           <h1 class="page__name">Hello, my name is <span class="title__color">Diego Poblete.</span></h1>
-          <h2 class="page__job">I'm <span class="title__color2">a MarTech &amp; Automation Lead</span></h2>
+          <h2 class="page__job notranslate" translate="no">I'm <span class="title__color2">a MarTech &amp; Automation Lead</span></h2>
+          <p class="visa-notice">Eligible for the H-1B1 Chile visa (no lottery, no USCIS sponsorship fees, fast consular processing)</p>
           <br>
           <h2 class="page__job2 hidden">Email: dpobletem@uchile.cl</h2>
           <h2 class="page__job2 hidden">Phone: +56956546097</h2>
@@ -336,12 +337,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js" integrity="sha512-+2pW8xXU/rNr7VS+H62aqapfRpqFwnSQh9ap6THjsm41AxgA0MhFRtfrABS+Lx2KHJn82UOrnBKhjZOXpom2LQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
   (() => {
-    const role = document.querySelector(".page__job .title__color2");
-    if (typeof Typed !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    new Typed(role, {
-      strings: [
-        role.textContent,
+    const jobTitle = document.querySelector(".page__job");
+    const roles = {
+      en: [
+        jobTitle.querySelector(".title__color2").textContent,
         "a Digital Transformation Lead",
         "a Measurement & Attribution Lead",
         "leading Growth & Experimentation",
@@ -349,12 +348,42 @@
         "building Web & App Measurement",
         "turning Analytics into Growth Decisions"
       ],
-      typeSpeed: 36,
-      backSpeed: 23,
-      backDelay: 1750,
-      contentType: "null",
-      loop: true
-    });
+      es: [
+        "líder en MarTech y automatización",
+        "líder en transformación digital",
+        "líder en medición y atribución",
+        "especialista en crecimiento y experimentación",
+        "especialista en integrar CRM, APIs y medios pagados",
+        "especialista en medición web y de apps",
+        "especialista en convertir datos en decisiones de crecimiento"
+      ]
+    };
+    let language;
+    let typing;
+
+    function updateRole() {
+      const nextLanguage = document.documentElement.lang === "es" ? "es" : "en";
+      if (language === nextLanguage) return;
+      language = nextLanguage;
+      typing?.destroy();
+      const role = document.createElement("span");
+      role.className = "title__color2";
+      role.textContent = roles[language][0];
+      jobTitle.replaceChildren(language === "es" ? "Soy " : "I'm ", role);
+      if (typeof Typed !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      typing = new Typed(role, {
+        strings: roles[language],
+        typeSpeed: 36,
+        backSpeed: 23,
+        backDelay: 1750,
+        contentType: "null",
+        loop: true
+      });
+    }
+
+    new MutationObserver(updateRole).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    updateRole();
   })();
 </script>
 

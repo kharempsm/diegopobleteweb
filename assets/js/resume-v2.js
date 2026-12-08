@@ -3,7 +3,7 @@
   if (!map) return;
 
   const board = map.querySelector(".career-map__board");
-  const hint = map.querySelector(".career-map__hint");
+  if (!board) return;
   const nodes = [...board.querySelectorAll(".career-map__node")];
   const roles = nodes.map((node) => {
     const detail = document.getElementById(node.getAttribute("aria-controls"));
@@ -21,6 +21,58 @@
   let activeRole = null;
   let countryFrame = 0;
   let manualScrollUntil = 0;
+
+  function closeRole({ returnFocus = false } = {}) {
+    if (!activeRole) return;
+
+    activeRole.node.setAttribute("aria-expanded", "false");
+    if (returnFocus) activeRole.node.focus();
+    activeRole.detail.hidden = true;
+    activeRole.detail.classList.remove("is-opening");
+    activeRole = null;
+  }
+
+  function openRole(role, { focusDetail = false } = {}) {
+    closeRole();
+    activeRole = role;
+    role.node.setAttribute("aria-expanded", "true");
+    role.detail.hidden = false;
+    role.detail.classList.add("is-opening");
+
+    const header = role.detail.querySelector(".career-map__detail-header");
+    if (focusDetail) header.querySelector("h3").focus({ preventScroll: true });
+    header.scrollIntoView({
+      block: "center",
+      behavior: reduceMotion.matches ? "instant" : "smooth",
+    });
+  }
+
+  roles.forEach((role) => {
+    const { node, detail, close } = role;
+    node.setAttribute("aria-expanded", "false");
+    detail.hidden = true;
+    close.hidden = false;
+    node.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (activeRole === role) closeRole();
+      else openRole(role, { focusDetail: event.detail === 0 });
+    });
+    close.addEventListener("click", () => closeRole({ returnFocus: true }));
+  });
+
+  map.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeRole) {
+      event.preventDefault();
+      closeRole({ returnFocus: true });
+    }
+  });
+
+  const roleFromHash = roles.find(({ detail }) => {
+    const headingId = detail.getAttribute("aria-labelledby");
+    return location.hash === `#${detail.id}` || location.hash === `#${headingId}`;
+  });
+  if (roleFromHash) openRole(roleFromHash);
 
   if (englishBanner && "ResizeObserver" in window) {
     const bannerObserver = new ResizeObserver(() => {
@@ -107,56 +159,4 @@
       syncCountryScroll();
     });
   }
-
-  function closeRole({ returnFocus = false } = {}) {
-    if (!activeRole) return;
-
-    activeRole.node.setAttribute("aria-expanded", "false");
-    if (returnFocus) activeRole.node.focus();
-    activeRole.detail.hidden = true;
-    activeRole.detail.classList.remove("is-opening");
-    activeRole = null;
-  }
-
-  function openRole(role, { focusDetail = false } = {}) {
-    closeRole();
-    activeRole = role;
-    role.node.setAttribute("aria-expanded", "true");
-    role.detail.hidden = false;
-    role.detail.classList.add("is-opening");
-
-    const header = role.detail.querySelector(".career-map__detail-header");
-    if (focusDetail) header.querySelector("h3").focus({ preventScroll: true });
-    header.scrollIntoView({
-      block: "center",
-      behavior: reduceMotion.matches ? "instant" : "smooth",
-    });
-  }
-
-  roles.forEach((role) => {
-    const { node, detail, close } = role;
-    detail.hidden = true;
-    close.hidden = false;
-    node.addEventListener("click", (event) => {
-      if (activeRole === role) closeRole();
-      else openRole(role, { focusDetail: event.detail === 0 });
-    });
-    close.addEventListener("click", () => closeRole({ returnFocus: true }));
-  });
-
-  map.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && activeRole) {
-      event.preventDefault();
-      closeRole({ returnFocus: true });
-    }
-  });
-
-  board.hidden = false;
-  hint.hidden = false;
-
-  const roleFromHash = roles.find(({ detail }) => {
-    const headingId = detail.getAttribute("aria-labelledby");
-    return location.hash === `#${detail.id}` || location.hash === `#${headingId}`;
-  });
-  if (roleFromHash) openRole(roleFromHash);
 })();
