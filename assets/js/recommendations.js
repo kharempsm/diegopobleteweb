@@ -8,57 +8,69 @@
  */
 const recommendationPhotoData = [
   {
-    name: "Kharem Suarez",
-    photoUrl: "assets/img/recomendaciones/kharem-suarez.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Cristian Esteban Silva Inestrosa",
+    "photoUrl": "assets/img/recomendaciones/cristian-silva.jpg"
   },
   {
-    name: "Diego Salas Toledo",
-    photoUrl: "assets/img/recomendaciones/diego-salas-toledo.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Icaro Arnaud",
+    "photoUrl": "assets/img/recomendaciones/icaro-arnaud.jpg"
   },
   {
-    name: "Helmut Houzvic",
-    photoUrl: "assets/img/recomendaciones/helmut-houzvic.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Yuri Henrique Corrado Leone",
+    "photoUrl": "assets/img/recomendaciones/yuri-leone.jpg"
   },
   {
-    name: "Geraldine Marie Valor Guerra",
-    aliases: ["Geraldine Valor"],
-    photoUrl: "assets/img/recomendaciones/geraldine-valor.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Larissa Perboire",
+    "photoUrl": "assets/img/recomendaciones/larissa-perboire.jpg"
   },
   {
-    name: "Leonardo D'Amico Najum",
-    aliases: ["Leonardo D'amico"],
-    photoUrl: "assets/img/recomendaciones/leonardo-damico.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Nicolas Bernazar Diaz",
+    "photoUrl": "assets/img/recomendaciones/nicolas-bernazar.jpg",
+    "aliases": [
+      "Nicolás Bernazar Díaz"
+    ]
   },
   {
-    name: "Luis Morales",
-    photoUrl: "assets/img/recomendaciones/luis-morales.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Juan Pablo Muñoz León",
+    "photoUrl": "assets/img/recomendaciones/juan-pablo-munoz.jpg"
   },
   {
-    name: "Oscar Murphy Verdejo",
-    photoUrl: "assets/img/recomendaciones/oscar-murphy.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Vanessa Arevalo Bazaes",
+    "photoUrl": "assets/img/recomendaciones/vanessa-arevalo.jpg"
   },
   {
-    name: "Vanessa Arevalo Bazaes",
-    photoUrl: "assets/img/recomendaciones/vanessa-arevalo.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Oscar Murphy Verdejo",
+    "photoUrl": "assets/img/recomendaciones/oscar-murphy.jpg"
   },
   {
-    name: "Juan Pablo Muñoz León",
-    photoUrl: "assets/img/recomendaciones/juan-pablo-munoz.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Helmut Houzvic",
+    "photoUrl": "assets/img/recomendaciones/helmut-houzvic.jpg"
   },
   {
-    name: "Nicolas Bernazar Diaz",
-    aliases: ["Nicolás Bernazar Díaz"],
-    photoUrl: "assets/img/recomendaciones/nicolas-bernazar.jpg",
-    photoUpdated: "2026-11-25"
+    "name": "Luis Morales",
+    "photoUrl": "assets/img/recomendaciones/luis-morales.jpg"
+  },
+  {
+    "name": "Leonardo D'Amico Najum",
+    "photoUrl": "assets/img/recomendaciones/leonardo-damico.jpg",
+    "aliases": [
+      "Leonardo D'amico"
+    ]
+  },
+  {
+    "name": "Kharem Suarez",
+    "photoUrl": "assets/img/recomendaciones/kharem-suarez.jpg"
+  },
+  {
+    "name": "Diego Salas Toledo",
+    "photoUrl": "assets/img/recomendaciones/diego-salas-toledo.jpg"
+  },
+  {
+    "name": "Geraldine Marie Valor Guerra",
+    "photoUrl": "assets/img/recomendaciones/geraldine-valor.jpg",
+    "aliases": [
+      "Geraldine Valor"
+    ]
   }
 ];
 
