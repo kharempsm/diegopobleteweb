@@ -2676,6 +2676,8 @@
 .reviews__container2 .reviews__review2 {
   position: relative;
   inset: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   flex: 0 0 clamp(34rem, 32vw, 39rem);
   width: clamp(34rem, 32vw, 39rem);
   height: 35rem;
@@ -2690,8 +2692,21 @@
 }
 
 .reviews__container2 .reviews__review2 .review__description {
-  max-height: 12.5rem;
+  min-height: 0;
   overflow: hidden;
+}
+
+.reviews__container2 .reviews__review2 .review__author {
+  min-width: 0;
+  margin-top: 1rem;
+}
+
+.reviews__container2 .reviews__review2 .review__author-info {
+  min-width: 0;
+}
+
+.reviews__container2 .reviews__review2 .review__company {
+  overflow-wrap: anywhere;
 }
 
 .reviews__container2 .reviews__review2 .review__image-container {
@@ -2714,9 +2729,9 @@
 }
 
 .reviews__container2 .reviews__review2.is-active .review__description {
-  max-height: 20rem;
   overflow-y: auto;
   scrollbar-width: thin;
+  overscroll-behavior: contain;
 }
 
 .reviews__container2 .reviews__review2.is-active .review__text {
