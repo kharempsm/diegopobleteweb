@@ -168,6 +168,59 @@
     font-weight: 500;
     line-height: 1.5;
   }
+  .ads-credentials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 12px;
+    margin-block: 2.6rem;
+  }
+  .ads-credential {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 20px);
+    padding: 12px clamp(10px, 1.5vw, 20px);
+    border: 1px solid #d5e2ed;
+    border-radius: 12px;
+    background: white;
+    color: #173246;
+    font-size: 16px;
+    line-height: 1.35;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+  .ads-credential img {
+    flex: none;
+    width: clamp(48px, 6vw, 68px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .ads-credential__level {
+    display: block;
+    margin-block: 3px 5px;
+    color: #225b83;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ads-credential__link {
+    display: block;
+    color: #4a6276;
+    font-size: 13px;
+  }
+  .ads-credential__link i {
+    margin-left: 3px;
+    font-size: 11px;
+  }
+  .ads-credential:is(:hover, :focus-visible) {
+    background: #f4f9fc;
+    border-color: var(--color-secundary);
+  }
+  .ads-credential:is(:hover, :focus-visible) .ads-credential__link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .page__job + .visa-notice {
     width: min(calc(100% - 3.2rem), 62rem);
     text-align: center;
