@@ -1,0 +1,138 @@
+/* Portfolio chrome stays separate from the exported MarTech map. */
+:root { --portfolio-height: 46px; }
+
+.desktop-notice { display: none; }
+
+@media screen and (max-width: 760px), screen and (max-height: 500px) and (pointer: coarse) {
+  #shell, #detail { display: none !important; }
+  .desktop-notice {
+    display: grid;
+    min-height: calc(100dvh - var(--portfolio-height));
+    padding: 24px;
+    place-items: center;
+  }
+  .desktop-notice__card {
+    width: min(100%, 420px);
+    padding: 32px 24px;
+    border: 1px solid #354960;
+    border-radius: 16px;
+    background: var(--panel);
+    text-align: center;
+  }
+  .desktop-notice__icon { display: block; color: var(--accent); font-size: 36px; }
+  .desktop-notice h1 { margin: 12px 0; color: var(--ink); font-size: 25px; }
+  .desktop-notice p { color: #c4d1e0; font-size: 15px; line-height: 1.6; }
+  .desktop-notice a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 22px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #10242c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.portfolio-nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  padding: 0 var(--pad);
+  height: var(--portfolio-height);
+  max-width: 2200px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.portfolio-nav a,
+.portfolio-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  text-decoration: none;
+  color: #b9c8dc;
+  font-weight: 500;
+}
+
+.portfolio-nav .portfolio-home,
+.portfolio-nav a:hover,
+.portfolio-nav button,
+.portfolio-nav [aria-current] { color: var(--accent); }
+.portfolio-home span:first-child { font-size: 20px; }
+.portfolio-nav [aria-current] { box-shadow: inset 0 -2px var(--accent); }
+.portfolio-nav button { display: none; }
+
+#portfolio-pages {
+  display: flex;
+  height: 100%;
+  gap: clamp(14px, 1.7vw, 36px);
+}
+
+@media screen and (min-width: 761px) {
+  #shell { height: calc(100dvh - var(--portfolio-height)); }
+  #shell header { padding-block: clamp(10px, 1.8vh, 22px); }
+}
+
+@media (max-width: 1099px) {
+  .portfolio-nav button { display: inline-flex; }
+  #portfolio-pages {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: var(--pad);
+    height: auto;
+    max-height: calc(100dvh - var(--portfolio-height) - 12px);
+    max-width: calc(100% - 2 * var(--pad));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    background: var(--panel);
+    border: 1px solid #354960;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px #0008;
+  }
+  .portfolio-nav button[aria-expanded=true] + #portfolio-pages { display: block; }
+  #portfolio-pages a {
+    display: flex;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 6px;
+    box-shadow: none;
+  }
+  #portfolio-pages a:is(:hover, [aria-current]) { background: #193638; }
+}
+
+.map-pager {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 var(--pad);
+  font-size: 12px;
+  color: #b9c8dc;
+}
+.map-pager button {
+  min-width: 44px;
+  min-height: 40px;
+  font-size: 20px;
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  #shell .tools { flex-wrap: wrap; }
+  #shell .tools .tool { min-height: 38px; }
+  #shell .tools .box { width: 38px; height: 38px; }
+  #shell #viewport { height: clamp(420px, 52dvh, 550px); }
+}
+@media (min-width: 1100px), print {
+  .map-pager { display: none; }
+}
+:root:fullscreen { --portfolio-height: 0px; }
+:root:fullscreen .portfolio-nav { display: none; }
+@media print { .portfolio-nav { display: none; } }

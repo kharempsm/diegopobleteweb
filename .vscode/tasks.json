@@ -2,6 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Actualizar How I Work",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/scripts/actualizar-how-i-work.mjs"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
       "label": "Publicar sitio en GitHub",
       "type": "shell",
       "command": "zsh",
