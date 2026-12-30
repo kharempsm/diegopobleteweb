@@ -62,11 +62,13 @@
 
 
   .layout {
-    position: relative;
+    position: fixed;
+    top: 5vh;
+    left: 6.5%;
     width: 87%;
     height: 90vh;
     min-height: 80vh;
-    margin: 5vh auto;
+    margin: 0;
     display: grid;
     grid-template-areas: "aside content";
     grid-template-columns: 22% 78%;
