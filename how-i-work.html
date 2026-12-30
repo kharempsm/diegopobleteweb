@@ -934,7 +934,7 @@ const ids=Object.keys(N);
 
 const labTargets=['web','web','web','email','push','site','mobile','app','whatsapp'];
 
-let mode='base',route='all',playing=false,zoom=1,focusId='',qaCase=0,step=0,fail=false,test=0,phase=0,active='',sample='ecom';
+let mode='base',route='all',playing=true,zoom=1,focusId='',qaCase=0,step=0,fail=false,test=0,phase=0,active='',sample='ecom';
 let destination='both';
 const omni=()=>mode==='base'&&['web','email'].includes(route);
 const appOnly=()=>omni()&&destination==='mobile';
