@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+    <link rel="expect" href="#portfolio-panel" blocking="render" media="(width > 1060px) and (prefers-reduced-motion: no-preference)" />
+    <script src="assets/js/page-transitions.js"></script>
+    <link rel="stylesheet" href="assets/css/page-transitions.css" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1"
@@ -155,7 +159,7 @@
       <!-- CONTENIDO PRINCIPAL -->
 
       <main class="layout__content">
-        <section class="content__page content__blog">
+        <section id="portfolio-panel" class="content__page content__blog">
           <!-- ESTO ES LO QUE CAMBIA EN TODAS LAS PAGINAS -->
           <header class="blog__header">
             <h1 class="blog__title">Blog</h1>

@@ -8,6 +8,7 @@
 
     --color-background: #f2f7f9;
     --color-transparent: transparent;
+    --content-radius: 3.2rem;
 
 
     --color-icon: #b5b6b7;
@@ -150,7 +151,7 @@
   .content__page {
     background-color: var(--color-principal);
     min-height: 100%;
-    border-radius: 3.2rem;
+    border-radius: var(--content-radius);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -233,6 +234,13 @@
   }
   .content__home {
     padding-top: max(0px, calc(10% - 4.5rem));
+  }
+  @media (width > 1060px) {
+    /* Keep the panel size stable while the recommendations carousel initializes. */
+    .content__home {
+      height: 100%;
+      overflow: auto;
+    }
   }
   .home-contact {
     display: grid;

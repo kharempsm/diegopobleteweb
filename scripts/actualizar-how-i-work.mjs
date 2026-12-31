@@ -28,6 +28,8 @@ const integration = `<!-- Generado con la tarea Actualizar How I Work. Editar la
 <meta property="og:description" content="From measurement to optimization. Explore my interactive MarTech map.">
 <meta property="og:image" content="https://diegopobleteweb.netlify.app/foto%20Diego.jpg">
 <meta property="og:url" content="https://diegopobleteweb.netlify.app/how-i-work">
+<style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="assets/css/page-transitions.css" />
 <link rel="stylesheet" href="assets/css/how-i-work.css">
 <script defer src="assets/js/how-i-work.js"></script>
 <script defer src="assets/js/analytics.js"></script>`;

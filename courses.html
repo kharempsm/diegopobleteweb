@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+    <link rel="expect" href="#portfolio-panel" blocking="render" media="(width > 1060px) and (prefers-reduced-motion: no-preference)" />
+    <script src="assets/js/page-transitions.js"></script>
+    <link rel="stylesheet" href="assets/css/page-transitions.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Diego Poblete's learning and course collection." />
     <title>Courses | Diego Poblete</title>
@@ -48,7 +52,7 @@
       <div class="layout__menu-toggle" aria-label="Open navigation" role="button" tabindex="0"><i class="toglle__icon fa-solid fa-bars" aria-hidden="true"></i><i class="toglle__icon fa-solid fa-xmark" aria-hidden="true"></i></div>
 
       <main class="layout__content">
-        <section class="content__page content__courses">
+        <section id="portfolio-panel" class="content__page content__courses">
           <header class="collection__header"><h1 class="collection__title">Courses</h1></header>
           <p class="visa-notice">Eligible for the H-1B1 Chile visa (no lottery, no USCIS sponsorship fees, fast consular processing)</p>
           <p class="collection__intro">Learning becomes durable when it moves from a saved tab into practice. These courses map the skills I am building now, the paths I have completed, and the ideas waiting for the right project to make them real.</p>

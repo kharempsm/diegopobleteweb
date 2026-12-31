@@ -1,0 +1,57 @@
+/* Each page opts in inline so the browser can decide before external CSS loads. */
+@media (prefers-reduced-motion: no-preference) {
+  /* On desktop, transfer the native snapshot from the whole document to the
+     white panel. How I Work and the mobile layout keep the full viewport. */
+  @media (width > 1060px) {
+    :root:active-view-transition-type(portfolio-panel) {
+      view-transition-name: none;
+    }
+
+    :root:active-view-transition-type(portfolio-panel) #portfolio-panel {
+      view-transition-name: root;
+    }
+
+    :root:active-view-transition-type(portfolio-panel)::view-transition-group(root) {
+      overflow: clip;
+      border-radius: var(--content-radius);
+    }
+  }
+
+  ::view-transition-group(root) {
+    --wipe-duration: 550ms;
+    background: linear-gradient(#eaf3fa, #d5e2ed);
+    animation: none;
+  }
+
+  /* A soft edge travels upwards across both snapshots in turn. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    mask-size: 100% 202%;
+    mask-repeat: no-repeat;
+    animation-duration: var(--wipe-duration);
+    animation-timing-function: cubic-bezier(.96, 0, .38, 1);
+    animation-fill-mode: both;
+  }
+
+  ::view-transition-old(root) {
+    mask-image: linear-gradient(black 49.75%, transparent 50.25%);
+    animation-name: portfolio-exit;
+  }
+
+  ::view-transition-new(root) {
+    mask-image: linear-gradient(transparent 49.75%, black 50.25%);
+    animation-name: portfolio-enter;
+    animation-delay: var(--wipe-duration);
+  }
+
+  @keyframes portfolio-exit {
+    from { mask-position: 0 0%; opacity: 1; transform: translateY(0); }
+    to   { mask-position: 0 100%; opacity: .1; transform: translateY(-30%); }
+  }
+
+  @keyframes portfolio-enter {
+    from { mask-position: 0 0%; opacity: 0; }
+    to   { mask-position: 0 100%; opacity: 1; }
+  }
+}

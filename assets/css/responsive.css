@@ -96,7 +96,6 @@
     overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    transition: margin-right 300ms ease-in-out, opacity 300ms ease-in-out;
     z-index: 1001;
 
     margin-right: -100%;
@@ -106,6 +105,8 @@
   }
 
   .layout__aside--visible {
+    /* Only animate opening. Navigation must capture the menu fully closed. */
+    transition: margin-right 300ms ease-in-out, opacity 300ms ease-in-out;
     margin-right: 0;
     opacity: 1;
     width: 100%;
@@ -116,6 +117,10 @@
   .layout__aside--hidden {
     margin-right: -100%;
     opacity: 0;
+  }
+
+  .layout__menu-toggle[aria-expanded="false"] .toglle__icon {
+    transition: none;
   }
 
   .user-info__container-image {
